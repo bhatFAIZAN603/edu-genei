@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/*
+  Custom font families for Tailwind CSS should be defined in tailwind.config.js.
+  For example:
+  module.exports = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          display: ['Outfit', 'sans-serif'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        },
+      },
+    },
+  };
+  The `@theme` block is not standard CSS syntax and will cause a build failure.
+  If you intended to define global CSS variables, use `:root { ... }` or `body { ... }`.
+*/
+
+body {
+  @apply bg-slate-50 text-slate-900 font-sans;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-slate-200;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 text-white px-4 py-2 rounded-xl font-medium hover:bg-indigo-700 transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none shadow-lg shadow-indigo-500/20;
+}
+
+.btn-secondary {
+  @apply bg-white text-slate-700 border border-slate-200 px-4 py-2 rounded-xl font-medium hover:bg-slate-50 transition-all active:scale-95;
+}
+
+.card-hover {
+  @apply hover:scale-[1.02] hover:shadow-xl transition-all duration-300 cursor-pointer;
+}
